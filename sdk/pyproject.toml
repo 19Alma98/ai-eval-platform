@@ -45,8 +45,8 @@ dev = [
 # From the repo root: uv run --project sdk --only-group docs mkdocs serve
 docs = [
     "mkdocs==1.6.1",
-    "mkdocs-material==9.8.0",
-    "mkdocstrings-python==2.0.10",
+    "mkdocs-material==9.8.3",
+    "mkdocstrings-python==2.0.12",
     "pymdown-extensions==14.0.1",
 ]
 
