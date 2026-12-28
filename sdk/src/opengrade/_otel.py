@@ -231,7 +231,7 @@ class _RoutingSpanProcessor(SpanProcessor):
         if raw is None:
             return
         try:
-            instance_id = int(raw)
+            instance_id = int(cast(int, raw))
         except (TypeError, ValueError):
             return
         with self._lock:
@@ -239,7 +239,8 @@ class _RoutingSpanProcessor(SpanProcessor):
             resource = self._resources.get(instance_id)
         if processor is None:
             return
-        processor.on_end(_SpanWithoutInstanceAttr(span, resource))
+        # Duck-typed view: exporters only read ``ReadableSpan``'s public attributes.
+        processor.on_end(cast(ReadableSpan, _SpanWithoutInstanceAttr(span, resource)))
 
     def shutdown(self) -> None:
         with self._lock:

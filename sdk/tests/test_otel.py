@@ -61,7 +61,7 @@ def test_init_unknown_instrumentor_keeps_tracing(caplog: pytest.LogCaptureFixtur
 
 def test_init_registers_atexit_flush(monkeypatch: pytest.MonkeyPatch) -> None:
     registered: list[object] = []
-    monkeypatch.setattr(_otel, "_ATEXIT_REGISTERED", False)
+    monkeypatch.setattr(_otel, "_PROCESS_ATEXIT_REGISTERED", False)
     monkeypatch.setattr(_otel.atexit, "register", registered.append)
     og = init_og(project_slug="demo", instrument=False)
     og.init_tracing(project_slug="demo", instrument=False, force=True)

@@ -688,7 +688,7 @@ def test_exit_handlers_share_one_deadline(monkeypatch: pytest.MonkeyPatch) -> No
 
     monkeypatch.setattr(_scores, "time", clock)
     monkeypatch.setattr(_production, "time", clock)
-    monkeypatch.setattr(_scores, "_EXIT_DEADLINE", None)
+    monkeypatch.setattr(_scores, "_PROCESS_EXIT_DEADLINE", None)
     monkeypatch.setattr(_production, "drain", drain)
     monkeypatch.setattr(_scores, "flush", scores_flush)
     monkeypatch.setattr(_otel, "_PROVIDER", Provider())
