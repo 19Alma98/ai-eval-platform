@@ -3,7 +3,7 @@
 # Runs as non-root (uid/gid 10001). Env vars: see backend/.env.example and the
 # root README "Deploy with Docker Compose" section.
 
-FROM node:22-alpine AS ui
+FROM node:26-alpine AS ui
 WORKDIR /frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
