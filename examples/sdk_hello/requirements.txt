@@ -1,2 +1,2 @@
 opengrade-ai[openai]
-openai>=2.8.0
+openai>=3.76.1
