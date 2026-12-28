@@ -1,0 +1,75 @@
+# Monthly dependency update PRs. Minor and patch updates are grouped into one PR per
+# entry; major updates get their own PR. Security updates are not tied to this schedule:
+# they are enabled in the repository settings and open as soon as an alert is raised.
+version: 2
+
+updates:
+  # increase-if-necessary: refresh uv.lock and touch pyproject.toml only when its range
+  # excludes the new version (e.g. `==` pins), so the minimum versions required by the
+  # packages we publish do not go up with every update.
+  - package-ecosystem: uv
+    directory: /backend
+    schedule:
+      interval: monthly
+    versioning-strategy: increase-if-necessary
+    groups:
+      backend-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: uv
+    directory: /sdk
+    schedule:
+      interval: monthly
+    versioning-strategy: increase-if-necessary
+    groups:
+      sdk-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: uv
+    directory: /examples/sdk_tour
+    schedule:
+      interval: monthly
+    versioning-strategy: increase-if-necessary
+    groups:
+      sdk-tour-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: pip
+    directories:
+      - /examples/fastapi_multi_tenant
+      - /examples/sdk_hello
+    schedule:
+      interval: monthly
+    groups:
+      examples-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: monthly
+    groups:
+      frontend-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: docker
+    directory: /backend
+    schedule:
+      interval: monthly
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: monthly
+    ignore:
+      # A new Postgres major cannot read the existing data volume: upgrade by hand.
+      - dependency-name: postgres
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]
