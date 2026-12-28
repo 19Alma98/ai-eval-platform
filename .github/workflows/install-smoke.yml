@@ -84,7 +84,7 @@ jobs:
           (cd sdk && uv build --wheel -o ../dist)
           ls -la dist
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: smoke-wheels
           path: dist/*.whl
