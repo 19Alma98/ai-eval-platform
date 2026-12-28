@@ -14,7 +14,7 @@ ARG NEXT_PUBLIC_BASE_PATH=
 ENV NEXT_PUBLIC_BASE_PATH=$NEXT_PUBLIC_BASE_PATH
 RUN npm run build
 
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 WORKDIR /app
 
