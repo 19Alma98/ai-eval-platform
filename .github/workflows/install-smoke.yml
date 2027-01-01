@@ -53,7 +53,7 @@ jobs:
     if: (inputs.source || 'wheels') == 'wheels'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # hatch-vcs needs tags and history
 
@@ -110,7 +110,7 @@ jobs:
       VERSION: ${{ inputs.version }}
       PIP_DISABLE_PIP_VERSION_CHECK: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: scripts/smoke_install.py
           sparse-checkout-cone-mode: false
