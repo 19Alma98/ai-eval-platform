@@ -115,7 +115,7 @@ jobs:
           sparse-checkout: scripts/smoke_install.py
           sparse-checkout-cone-mode: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
 
